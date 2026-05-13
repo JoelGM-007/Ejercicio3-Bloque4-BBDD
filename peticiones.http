@@ -1,0 +1,92 @@
+//jugadores
+### Obtener todos los jugadores
+GET http://localhost:8080/jugadores
+
+
+### Obtener jugador por id
+GET http://localhost:8080/jugadores/1
+
+
+### Crear jugador
+POST http://localhost:8080/jugadores
+Content-Type: application/json
+
+{
+  "nombre": "Carlos",
+  "apellidos": "García",
+  "edad": 25,
+  "email": "carlos@gmail.com",
+  "ranking": 120
+}
+
+
+### Modificar jugador
+PUT http://localhost:8080/jugadores/1
+Content-Type: application/json
+
+{
+  "nombre": "Carlos",
+  "apellidos": "Martínez",
+  "edad": 26,
+  "email": "carlos@gmail.com",
+  "ranking": 100
+}
+
+
+### Eliminar jugador
+DELETE http://localhost:8080/jugadores/1
+
+
+//torneos
+
+### Obtener todos los torneos
+GET http://localhost:8080/torneos
+
+
+### Obtener torneo por id
+GET http://localhost:8080/torneos/1
+
+
+### Crear torneo
+POST http://localhost:8080/torneos
+Content-Type: application/json
+
+{
+  "nombre": "Open Barcelona",
+  "ciudad": "Barcelona",
+  "fecha": "2026-06-15",
+  "plazas": 32
+}
+
+
+### Modificar torneo
+PUT http://localhost:8080/torneos/1
+Content-Type: application/json
+
+{
+  "nombre": "Open Madrid",
+  "ciudad": "Madrid",
+  "fecha": "2026-07-10",
+  "plazas": 64
+}
+
+
+### Eliminar torneo
+DELETE http://localhost:8080/torneos/1
+
+//inscripciones
+
+### Inscribir jugador en torneo
+POST http://localhost:8080/jugadores/1/torneos/1
+
+
+### Eliminar inscripción jugador-torneo
+DELETE http://localhost:8080/jugadores/1/torneos/1
+
+
+### Obtener torneos de un jugador
+GET http://localhost:8080/jugadores/1/torneos
+
+
+### Obtener jugadores de un torneo
+GET http://localhost:8080/torneos/1/jugadores

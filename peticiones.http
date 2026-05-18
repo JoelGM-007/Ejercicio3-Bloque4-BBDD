@@ -74,19 +74,18 @@ Content-Type: application/json
 ### Eliminar torneo
 DELETE http://localhost:8080/torneos/1
 
-//inscripciones
+//Torneos de un jugador
 
-### Inscribir jugador en torneo
-POST http://localhost:8080/jugadores/1/torneos/1
-
-
-### Eliminar inscripción jugador-torneo
-DELETE http://localhost:8080/jugadores/1/torneos/1
-
-
-### Obtener torneos de un jugador
+### Obtener todos los torneos en los que está inscrito un jugador
 GET http://localhost:8080/jugadores/1/torneos
 
+### Inscribir un jugador en un torneo
+POST http://localhost:8080/jugadores/1/torneos/1
 
-### Obtener jugadores de un torneo
+### Eliminar la inscripción de un jugador en un torneo
+DELETE http://localhost:8080/jugadores/1/torneos/1
+
+//Jugadores de un torneo
+
+### Obtener todos los jugadores inscritos en un torneo
 GET http://localhost:8080/torneos/1/jugadores

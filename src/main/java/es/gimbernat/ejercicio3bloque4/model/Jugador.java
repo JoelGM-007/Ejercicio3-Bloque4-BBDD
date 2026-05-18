@@ -20,9 +20,13 @@ public class Jugador {
     private String email;
     private int ranking;
 
-    @OneToMany(mappedBy = "jugador")
-    @JsonIgnore
-    private List<Inscripcion> inscripciones = new ArrayList<>();
+    @ManyToMany
+    @JoinTable(
+            name = "jugadores_torneos",
+            joinColumns = @JoinColumn(name = "jugador_id"),
+            inverseJoinColumns = @JoinColumn(name = "torneo_id")
+    )
+    private List<Torneo> torneos = new ArrayList<>();
 
     public void setId(Long id) {
         this.id = id;
@@ -30,5 +34,9 @@ public class Jugador {
 
     public Long getId() {
         return id;
+    }
+
+    public List<Torneo> getTorneos() {
+        return torneos;
     }
 }

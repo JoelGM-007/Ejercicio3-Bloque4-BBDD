@@ -1,5 +1,6 @@
 package es.gimbernat.ejercicio3bloque4.controller;
 
+import es.gimbernat.ejercicio3bloque4.model.Jugador;
 import es.gimbernat.ejercicio3bloque4.model.Torneo;
 import es.gimbernat.ejercicio3bloque4.service.TorneoService;
 import org.springframework.http.ResponseEntity;
@@ -69,5 +70,10 @@ public class TorneoController {
 
         service.delete(id);
         return ResponseEntity.ok("Torneo eliminado");
+    }
+
+    @GetMapping("/{id}/jugadores")
+    public List<Jugador> jugadores(@PathVariable Long id) {
+        return service.findById(id).orElseThrow().getJugadores();
     }
 }

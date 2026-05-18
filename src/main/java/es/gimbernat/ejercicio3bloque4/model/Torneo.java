@@ -20,9 +20,9 @@ public class Torneo {
     private LocalDate fecha;
     private int plazas;
 
-    @OneToMany(mappedBy = "torneo")
+    @ManyToMany(mappedBy = "torneos")
     @JsonIgnore
-    private List<Inscripcion> inscripciones = new ArrayList<>();
+    private List<Jugador> jugadores = new ArrayList<>();
 
     public void setId(Long id) {
         this.id = id;
@@ -30,5 +30,9 @@ public class Torneo {
 
     public Long getId() {
         return id;
+    }
+
+    public List<Jugador> getJugadores() {
+        return jugadores;
     }
 }

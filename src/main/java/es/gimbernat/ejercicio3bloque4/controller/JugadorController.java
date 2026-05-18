@@ -1,6 +1,7 @@
 package es.gimbernat.ejercicio3bloque4.controller;
 
 import es.gimbernat.ejercicio3bloque4.model.Jugador;
+import es.gimbernat.ejercicio3bloque4.model.Torneo;
 import es.gimbernat.ejercicio3bloque4.service.JugadorService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -70,5 +71,22 @@ public class JugadorController {
 
         service.delete(id);
         return ResponseEntity.ok("Jugador eliminado");
+    }
+
+    @GetMapping("/{id}/torneos")
+    public List<Torneo> torneos(@PathVariable Long id) {
+        return service.findById(id).orElseThrow().getTorneos();
+    }
+
+    @PostMapping("/{idJugador}/torneos/{idTorneo}")
+    public ResponseEntity<String> inscribir(@PathVariable Long idJugador, @PathVariable Long idTorneo) {
+        service.inscribir(idJugador, idTorneo);
+        return ResponseEntity.ok("Inscrito correctamente");
+    }
+
+    @DeleteMapping("/{idJugador}/torneos/{idTorneo}")
+    public ResponseEntity<String> eliminar(@PathVariable Long idJugador, @PathVariable Long idTorneo) {
+        service.eliminarInscripcion(idJugador, idTorneo);
+        return ResponseEntity.ok("Inscripción eliminada");
     }
 }
